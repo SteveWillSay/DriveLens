@@ -1,0 +1,13 @@
+# Build output
+bin/
+obj/
+artifacts/
+
+# The installer is produced by build.ps1; it is a 40+ MB binary and is not kept in the repository.
+dist/
+
+# Editor and per-user files
+.vs/
+.vscode/
+*.user
+*.suo

@@ -1,0 +1,51 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <SolidColorBrush x:Key="Canvas" Color="#F3F5F8" />
+    <SolidColorBrush x:Key="Panel" Color="#EAEEF3" />
+    <SolidColorBrush x:Key="Surface" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="SurfaceHover" Color="#E4E9EF" />
+    <SolidColorBrush x:Key="SurfaceActive" Color="#D7DEE7" />
+    <SolidColorBrush x:Key="Line" Color="#D6DCE4" />
+    <SolidColorBrush x:Key="LineStrong" Color="#C0C9D4" />
+    <Color x:Key="LineColor">#D6DCE4</Color>
+    <Color x:Key="CanvasColor">#F3F5F8</Color>
+
+    <SolidColorBrush x:Key="Text" Color="#18212B" />
+    <SolidColorBrush x:Key="TextMuted" Color="#556172" />
+    <SolidColorBrush x:Key="TextFaint" Color="#768292" />
+
+    <SolidColorBrush x:Key="Accent" Color="#2B6CB8" />
+    <SolidColorBrush x:Key="AccentHover" Color="#245D9F" />
+    <SolidColorBrush x:Key="AccentSoft" Color="#D5E5F6" />
+    <SolidColorBrush x:Key="OnAccent" Color="#FFFFFF" />
+    <SolidColorBrush x:Key="CloseHover" Color="#C42B1C" />
+
+    <SolidColorBrush x:Key="Good" Color="#178A54" />
+    <SolidColorBrush x:Key="GoodSoft" Color="#DBF1E6" />
+    <SolidColorBrush x:Key="Caution" Color="#9A6B00" />
+    <SolidColorBrush x:Key="CautionSoft" Color="#F8EDCF" />
+    <SolidColorBrush x:Key="Bad" Color="#C6382B" />
+    <SolidColorBrush x:Key="BadSoft" Color="#F9DFDB" />
+    <SolidColorBrush x:Key="Unknown" Color="#6B7685" />
+    <SolidColorBrush x:Key="UnknownSoft" Color="#E4E8EE" />
+
+    <Color x:Key="HeatLow">#4A86C9</Color>
+    <Color x:Key="HeatMid">#D4901C</Color>
+    <Color x:Key="HeatHigh">#D4502B</Color>
+    <SolidColorBrush x:Key="Track" Color="#DFE4EA" />
+    <SolidColorBrush x:Key="FolderTone" Color="#C28E24" />
+
+    <SolidColorBrush x:Key="ScrollThumb" Color="#C0C9D4" />
+    <SolidColorBrush x:Key="ScrollThumbHover" Color="#98A4B3" />
+
+    <SolidColorBrush x:Key="Cat.Video" Color="#D4502B" />
+    <SolidColorBrush x:Key="Cat.Images" Color="#D4901C" />
+    <SolidColorBrush x:Key="Cat.Audio" Color="#8E63CF" />
+    <SolidColorBrush x:Key="Cat.Documents" Color="#4A86C9" />
+    <SolidColorBrush x:Key="Cat.Archives" Color="#2E9D92" />
+    <SolidColorBrush x:Key="Cat.Apps" Color="#7D8EA3" />
+    <SolidColorBrush x:Key="Cat.Code" Color="#4FA654" />
+    <SolidColorBrush x:Key="Cat.Other" Color="#B4BDC9" />
+
+</ResourceDictionary>
