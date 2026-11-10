@@ -13,10 +13,11 @@ A Windows app that shows what is filling your drives and how healthy they are.
 
 ## Install
 
-Run `dist\DriveLens-Setup-1.0.0.exe`. It needs nothing else installed (the .NET runtime is
-bundled) and works on 64-bit Windows 10 and 11.
+Download `DriveLens-Setup-1.0.0.exe` from the repository's
+[Releases](https://github.com/SteveWillSay/DriveLens/releases) page and run it. It needs
+nothing else installed (the .NET runtime is bundled) and works on 64-bit Windows 10 and 11.
 
-The installer isn't kept in the repository; `build.ps1` produces it (see Build below).
+The installer isn't kept in the source tree; `build.ps1` produces it in `dist\` (see Build below).
 
 ## Searching
 
