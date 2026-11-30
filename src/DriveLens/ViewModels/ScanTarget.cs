@@ -1,6 +1,7 @@
 using System.IO;
 using DriveLens.Core;
 using DriveLens.Core.Platform;
+using DriveLens.Core.Sample;
 using DriveLens.Core.Scan;
 using DriveLens.Infrastructure;
 
@@ -568,14 +569,17 @@ public sealed class ScanTarget : ObservableObject
         State = TargetState.Scanning;
 
         string path = Path;
-        int threads;
-        try
+        int threads = 4;
+        if (!SampleData.Enabled)
         {
-            threads = await Task.Run(() => Volumes.RecommendedThreads(path));
-        }
-        catch (Exception)
-        {
-            threads = 4;
+            try
+            {
+                threads = await Task.Run(() => Volumes.RecommendedThreads(path));
+            }
+            catch (Exception)
+            {
+                threads = 4;
+            }
         }
         if (State != TargetState.Scanning) return;   // stopped while we were deciding
 
@@ -585,7 +589,10 @@ public sealed class ScanTarget : ObservableObject
         SearchStatus = "";
         InvalidateSearch();
 
-        var session = ScanSession.Start(path, threads);
+        var session = SampleData.Enabled
+            ? await Task.Run(() => SampleData.Scan(path))
+            : ScanSession.Start(path, threads);
+        if (State != TargetState.Scanning) return;
         _session = session;
         MapRoot = session.Root;
         Tree = new TreeModel(session, _owner.Metric, _owner.SortColumn, _owner.Descending,
@@ -664,6 +671,8 @@ public sealed class ScanTarget : ObservableObject
     private static string Summarize(ScanSession session)
     {
         var root = session.Root;
+        if (SampleData.Enabled)
+            return $"Sample data: {Fmt.Count(root.Files)} files in {Fmt.Count(root.Dirs)} folders, {Fmt.Bytes(root.Size)} in total.";
         return session.State == ScanState.Completed
             ? $"{Fmt.Count(root.Files)} files in {Fmt.Count(root.Dirs)} folders, {Fmt.Bytes(root.Size)} in total. Scanned in {Fmt.Duration(session.Elapsed)}."
             : $"Scan stopped early. The totals cover only what was read: {Fmt.Count(root.Files)} files, {Fmt.Bytes(root.Size)}.";
@@ -671,8 +680,11 @@ public sealed class ScanTarget : ObservableObject
 
     // --- deleting --------------------------------------------------------------------
 
-    /// <summary>Deleting is offered once a scan has settled, and one deletion at a time.</summary>
-    public bool CanDelete => _session != null && _tree != null && !IsScanning && !_deleting;
+    /// <summary>
+    /// Deleting is offered once a scan has settled, and one deletion at a time. Never for sample
+    /// data: its paths are made up, and one of them could happen to exist on this PC.
+    /// </summary>
+    public bool CanDelete => _session != null && _tree != null && !IsScanning && !_deleting && !SampleData.Enabled;
 
     /// <summary>True where there is no Recycle Bin to fall back on (network locations).</summary>
     public bool DeletesPermanently

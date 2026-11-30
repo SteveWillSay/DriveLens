@@ -166,6 +166,15 @@ public sealed class FileSearch
 
     private unsafe void ReadFolder(DirNode folder, byte* buffer)
     {
+        if (Sample.SampleData.Enabled)
+        {
+            foreach (FileEntry file in Sample.SampleData.FilesIn(folder))
+            {
+                if (_matcher.Matches(file.Name)) Offer(folder, file.Name, file.Size, file.Allocated, file.LastWrite);
+            }
+            return;
+        }
+
         var reader = new DirReader(buffer, BufferSize);
         if (!reader.Open(folder.FullPath)) return;
         try
@@ -174,32 +183,35 @@ public sealed class FileSearch
             {
                 if (reader.IsDirectory) continue;
                 ReadOnlySpan<char> name = reader.Name;
-                if (!_matcher.Matches(name)) continue;
-
-                Interlocked.Increment(ref _matches);
-                long size = reader.Size;
-                lock (_gate)
-                {
-                    if (_best.Count >= _limit)
-                    {
-                        if (!_best.TryPeek(out _, out long smallest) || size <= smallest) continue;
-                        _best.Dequeue();
-                    }
-                    _best.Enqueue(new FileEntry
-                    {
-                        Folder = folder,
-                        Name = name.ToString(),
-                        Size = size,
-                        Allocated = reader.Allocated,
-                        LastWrite = reader.LastWrite,
-                    }, size);
-                    _version++;
-                }
+                if (_matcher.Matches(name)) Offer(folder, name, reader.Size, reader.Allocated, reader.LastWrite);
             }
         }
         finally
         {
             reader.Dispose();
+        }
+    }
+
+    /// <summary>Counts a match and keeps it if it is among the largest seen so far.</summary>
+    private void Offer(DirNode folder, ReadOnlySpan<char> name, long size, long allocated, long lastWrite)
+    {
+        Interlocked.Increment(ref _matches);
+        lock (_gate)
+        {
+            if (_best.Count >= _limit)
+            {
+                if (!_best.TryPeek(out _, out long smallest) || size <= smallest) return;
+                _best.Dequeue();
+            }
+            _best.Enqueue(new FileEntry
+            {
+                Folder = folder,
+                Name = name.ToString(),
+                Size = size,
+                Allocated = allocated,
+                LastWrite = lastWrite,
+            }, size);
+            _version++;
         }
     }
 }

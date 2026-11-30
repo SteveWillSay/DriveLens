@@ -3,6 +3,7 @@ using System.Globalization;
 using System.Windows.Threading;
 using DriveLens.Core;
 using DriveLens.Core.Platform;
+using DriveLens.Core.Sample;
 using DriveLens.Core.Smart;
 using DriveLens.Infrastructure;
 
@@ -254,7 +255,7 @@ public sealed class HealthViewModel : ObservableObject
         IsLoading = true;
         try
         {
-            List<DiskReport> reports = await Task.Run(DiskReader.ReadAll);
+            List<DiskReport> reports = await Task.Run(() => SampleData.Enabled ? SampleData.Disks() : DiskReader.ReadAll());
             int? keep = _selected?.Number;
 
             Disks.Clear();
@@ -267,7 +268,9 @@ public sealed class HealthViewModel : ObservableObject
             }
 
             Selected = Disks.FirstOrDefault(d => d.Number == keep) ?? Disks.FirstOrDefault();
-            UpdatedText = "Updated " + DateTime.Now.ToString("T", CultureInfo.CurrentCulture);
+            UpdatedText = SampleData.Enabled
+                ? "Sample data"
+                : "Updated " + DateTime.Now.ToString("T", CultureInfo.CurrentCulture);
         }
         catch (Exception ex)
         {

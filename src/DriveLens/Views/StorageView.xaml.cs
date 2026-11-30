@@ -569,6 +569,12 @@ public partial class StorageView : UserControl
     private void OnAddFolder(object sender, RoutedEventArgs e)
     {
         if (_viewModel == null) return;
+        if (DriveLens.Core.Sample.SampleData.Enabled)
+        {
+            ConfirmDialog.Tell(Window.GetWindow(this), "Showing sample data",
+                "DriveLens was started with --demo, so it only shows made-up drives. Start it normally to scan a real folder.");
+            return;
+        }
         var dialog = new OpenFolderDialog { Title = "Choose a folder to scan", Multiselect = false };
         if (dialog.ShowDialog(Window.GetWindow(this)) != true) return;
         if (_viewModel.AddFolder(dialog.FolderName) != null) _viewModel.Tab = StorageTab.Folders;

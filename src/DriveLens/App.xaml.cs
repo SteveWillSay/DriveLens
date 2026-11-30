@@ -4,6 +4,7 @@ using System.IO;
 using System.Windows;
 using System.Windows.Threading;
 using DriveLens.Core.Platform;
+using DriveLens.Core.Sample;
 using DriveLens.Infrastructure;
 using DriveLens.ViewModels;
 
@@ -18,7 +19,12 @@ public partial class App : Application
         base.OnStartup(e);
         DispatcherUnhandledException += OnUnhandledException;
 
-        Settings = Settings.Load();
+        // --demo: show made-up drives, folders and SMART data instead of this PC's. Preferences
+        // are neither read nor saved, so a demo always looks the same and leaves no trace.
+        bool demo = e.Args.Any(a => a.Equals("--demo", StringComparison.OrdinalIgnoreCase));
+        SampleData.Enabled = demo;
+
+        Settings = demo ? new Settings { Transient = true } : Settings.Load();
         bool dark = Settings.Theme switch
         {
             "dark" => true,
@@ -41,6 +47,7 @@ public partial class App : Application
                 background = true;
                 continue;
             }
+            if (arg.Equals("--demo", StringComparison.OrdinalIgnoreCase)) continue;
             if (arg.Equals("--view", StringComparison.OrdinalIgnoreCase) && i + 1 < e.Args.Length)
             {
                 if (e.Args[++i].Equals("health", StringComparison.OrdinalIgnoreCase)) viewModel.View = AppView.Health;
@@ -61,12 +68,13 @@ public partial class App : Application
         window.Show();
         if (background) window.SendBehindOtherWindows();
 
-        _ = InitializeAsync(viewModel, folder);
+        _ = InitializeAsync(viewModel, demo ? null : folder, selectFirst: demo);
     }
 
-    private static async Task InitializeAsync(MainViewModel viewModel, string? folder)
+    private static async Task InitializeAsync(MainViewModel viewModel, string? folder, bool selectFirst)
     {
         await viewModel.Storage.LoadVolumesAsync();
+        if (selectFirst) viewModel.Storage.Selected = viewModel.Storage.Targets.FirstOrDefault();
         if (folder == null) return;
 
         // A drive root given on the command line selects that drive; anything else is added as a folder.
@@ -87,7 +95,7 @@ public partial class App : Application
             {
                 UseShellExecute = true,
                 Verb = "runas",
-                Arguments = view == AppView.Health ? "--view health" : "",
+                Arguments = (view == AppView.Health ? "--view health" : "") + (SampleData.Enabled ? " --demo" : ""),
             });
         }
         catch (Win32Exception)

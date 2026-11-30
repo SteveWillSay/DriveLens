@@ -66,7 +66,7 @@ internal static class NvmeSmart
         return data.AsSpan().IndexOfAnyExcept((byte)0) < 0 ? null : data;
     }
 
-    private static void Parse(byte[] log, DiskReport r)
+    internal static void Parse(byte[] log, DiskReport r)
     {
         var s = log.AsSpan();
         byte warning = s[0];

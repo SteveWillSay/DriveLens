@@ -15,6 +15,10 @@ public sealed class Settings
     /// <summary>Whether the treemap pane is shown next to the folder list.</summary>
     public bool ShowMap { get; set; } = true;
 
+    /// <summary>When set, nothing is written back to disk (the sample-data mode uses this).</summary>
+    [System.Text.Json.Serialization.JsonIgnore]
+    public bool Transient { get; init; }
+
     private static string FilePath => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "DriveLens", "settings.json");
 
@@ -34,6 +38,7 @@ public sealed class Settings
 
     public void Save()
     {
+        if (Transient) return;
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(FilePath)!);

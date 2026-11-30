@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows.Threading;
 using DriveLens.Core.Platform;
+using DriveLens.Core.Sample;
 using DriveLens.Core.Scan;
 using DriveLens.Infrastructure;
 
@@ -188,7 +189,7 @@ public sealed class StorageViewModel : ObservableObject
         _loadingVolumes = true;
         try
         {
-            List<VolumeInfo> volumes = await Task.Run(Volumes.List);
+            List<VolumeInfo> volumes = await Task.Run(() => SampleData.Enabled ? SampleData.Volumes() : Volumes.List());
 
             // Drop drives that have gone away, refresh the ones that stayed, add newcomers in order.
             for (int i = Targets.Count - 1; i >= 0; i--)
@@ -225,6 +226,8 @@ public sealed class StorageViewModel : ObservableObject
     /// <summary>Adds a folder to the sidebar (or finds it if already there), selects and scans it.</summary>
     public ScanTarget? AddFolder(string path)
     {
+        if (SampleData.Enabled) return null;     // real folders stay out of the sample view
+
         string normalized;
         try
         {

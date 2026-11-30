@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
+using DriveLens.Core.Sample;
 
 namespace DriveLens.Infrastructure;
 
@@ -11,6 +12,7 @@ public static class Shell
     /// <summary>Opens a folder in File Explorer, or opens the parent folder with a file selected.</summary>
     public static void ShowInExplorer(string path, bool isFile)
     {
+        if (IsSample()) return;
         try
         {
             string arguments = isFile ? $"/select,\"{path}\"" : $"\"{path}\"";
@@ -41,6 +43,7 @@ public static class Shell
 
     public static void ShowProperties(string path)
     {
+        if (IsSample()) return;
         var info = new SHELLEXECUTEINFO
         {
             cbSize = Marshal.SizeOf<SHELLEXECUTEINFO>(),
@@ -54,6 +57,14 @@ public static class Shell
     }
 
     public static bool Exists(string path, bool isFile) => isFile ? File.Exists(path) : Directory.Exists(path);
+
+    /// <summary>Sample paths are made up, so there is nothing for Windows to open.</summary>
+    private static bool IsSample()
+    {
+        if (!SampleData.Enabled) return false;
+        Notify("This is sample data, so there is no real file or folder to open.");
+        return true;
+    }
 
     private static void Notify(string message) =>
         MessageBox.Show(Application.Current?.MainWindow!, message, "DriveLens", MessageBoxButton.OK,

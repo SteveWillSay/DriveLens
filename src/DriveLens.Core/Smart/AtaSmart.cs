@@ -176,7 +176,7 @@ internal static class AtaSmart
         return count >= 3;
     }
 
-    private static void ApplyIdentify(byte[] identify, DiskReport report)
+    internal static void ApplyIdentify(byte[] identify, DiskReport report)
     {
         string serial = AtaString(identify, 20, 20);
         string firmware = AtaString(identify, 46, 8);
@@ -209,7 +209,7 @@ internal static class AtaSmart
         return DiskReader.CleanText(sb.ToString());
     }
 
-    private static void Parse(byte[] data, byte[]? thresholdData, DiskReport r)
+    internal static void Parse(byte[] data, byte[]? thresholdData, DiskReport r)
     {
         var thresholds = new Dictionary<byte, byte>();
         if (thresholdData != null && thresholdData.Length >= 362)

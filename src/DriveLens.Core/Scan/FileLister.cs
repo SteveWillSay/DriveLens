@@ -7,6 +7,8 @@ public static class FileLister
 {
     public static unsafe List<FileEntry> List(DirNode folder)
     {
+        if (Sample.SampleData.Enabled) return Sample.SampleData.FilesIn(folder);
+
         const uint bufferSize = 64 * 1024;
         var result = new List<FileEntry>(Math.Max(folder.OwnFiles, 4));
         byte* buffer = (byte*)NativeMemory.Alloc(bufferSize);

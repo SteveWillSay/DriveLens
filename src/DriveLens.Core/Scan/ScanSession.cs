@@ -49,10 +49,15 @@ public sealed class ScanSession
     private volatile ScanState _state = ScanState.Running;
 
     private ScanSession(string rootPath, int threads)
+        : this(new DirNode(rootPath, null), threads)
     {
-        RootPath = rootPath;
-        Root = new DirNode(rootPath, null);
-        _currentPath = rootPath;
+    }
+
+    private ScanSession(DirNode root, int threads)
+    {
+        RootPath = root.Name;
+        Root = root;
+        _currentPath = root.Name;
         _workers = new WorkerState[threads];
         _liveWorkers = threads;
     }
@@ -104,6 +109,30 @@ public sealed class ScanSession
             };
             thread.Start(state);
         }
+        return session;
+    }
+
+    /// <summary>
+    /// Wraps a tree that was put together some other way (the sample data) as a scan that has
+    /// already finished. No threads are started and the disk is never read.
+    /// </summary>
+    internal static ScanSession FromTree(DirNode root, IReadOnlyList<FileEntry> largestFiles,
+        IReadOnlyList<ExtensionStat> extensions, long unreadableFolders)
+    {
+        var session = new ScanSession(root, 1)
+        {
+            LargestFiles = largestFiles,
+            Extensions = extensions,
+            _files = root.Files,
+            _dirs = root.Dirs,
+            _bytes = root.Size,
+            _allocated = root.Allocated,
+            _errors = unreadableFolders,
+            _pending = 0,
+            _liveWorkers = 0,
+            _state = ScanState.Completed,
+        };
+        session._done.TrySetResult();
         return session;
     }
 
