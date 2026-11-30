@@ -2,6 +2,8 @@
 
 A Windows app that shows what is filling your drives and how healthy they are.
 
+![The Storage screen: a drive's folders listed biggest first, above a map of the same folders](docs/screenshots/storage.png)
+
 - **Storage** – scans a drive or folder and lists every folder biggest-first, with its share of
   the parent, size, size on disk, file and folder counts and last-modified date. Empty folders
   are tagged, and there are extra tabs for the largest files, a breakdown by file type, and a
@@ -10,6 +12,17 @@ A Windows app that shows what is filling your drives and how healthy they are.
   Click a block to find that folder in the list; double-click to map just that folder.
 - **Drive health** – reads SMART data from each physical disk: an overall verdict, temperature,
   power-on time, lifetime reads/writes, wear, and the full attribute table.
+
+<p>
+  <img src="docs/screenshots/drive-health.png" width="49%" alt="Drive health for an NVMe SSD: a Good verdict, temperature, wear and lifetime totals">
+  <img src="docs/screenshots/drive-health-caution.png" width="49%" alt="Light theme: a hard disk given a Caution verdict because sectors have been reallocated">
+</p>
+<p>
+  <img src="docs/screenshots/search.png" width="49%" alt="Searching a scan for &quot;invoice&quot;: one folder and 70 files, biggest first">
+  <img src="docs/screenshots/file-types.png" width="49%" alt="The File types tab: space used by each kind of file and each extension">
+</p>
+
+The screenshots show sample data (`DriveLens.exe --demo`), not a real PC.
 
 ## Install
 
@@ -58,12 +71,17 @@ SMART data from NVMe drives. Two things need **Restart as administrator** (top r
 ## Command line
 
 ```
-DriveLens.exe [folder] [--view health] [--background]
+DriveLens.exe [folder] [--view health] [--background] [--demo]
 ```
 
 A folder (or drive) is scanned straight away. `--view health` opens on the Drive health
 screen. `--background` opens the window behind everything else without taking keyboard
 focus, which is handy when starting it from a script.
+
+`--demo` fills the app with made-up drives, folders and SMART readings instead of this PC's,
+for screenshots or for showing it to someone. Nothing is read from disk, deleting is switched
+off, and your preferences are left alone. It was added after 1.0.0, so the 1.0.0 installer
+doesn't have it; build from source to use it.
 
 ## Build
 
@@ -84,6 +102,7 @@ The installer lands in `dist\`. If the source is on a network share, pass
 | `src\DriveLens` | The WPF app: themes, views, view-models. |
 | `installer\DriveLens.iss` | Inno Setup script. |
 | `tools\make-icon.ps1` | Regenerates `Assets\app.ico`. |
+| `tools\take-screenshots.ps1` | Retakes the pictures in `docs\screenshots` from the `--demo` sample data. |
 
 ## How the scan works
 
