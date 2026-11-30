@@ -26,9 +26,10 @@ The screenshots show sample data (`DriveLens.exe --demo`), not a real PC.
 
 ## Install
 
-Download `DriveLens-Setup-1.0.0.exe` from the repository's
+Download the latest `DriveLens-Setup-x.y.z.exe` from the repository's
 [Releases](https://github.com/SteveWillSay/DriveLens/releases) page and run it. It needs
 nothing else installed (the .NET runtime is bundled) and works on 64-bit Windows 10 and 11.
+Running a newer installer over an older version upgrades it in place.
 
 The installer isn't kept in the source tree; `build.ps1` produces it in `dist\` (see Build below).
 
@@ -80,8 +81,7 @@ focus, which is handy when starting it from a script.
 
 `--demo` fills the app with made-up drives, folders and SMART readings instead of this PC's,
 for screenshots or for showing it to someone. Nothing is read from disk, deleting is switched
-off, and your preferences are left alone. It was added after 1.0.0, so the 1.0.0 installer
-doesn't have it; build from source to use it.
+off, and your preferences are left alone. It needs version 1.0.1 or later.
 
 ## Build
 

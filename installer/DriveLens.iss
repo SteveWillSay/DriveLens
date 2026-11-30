@@ -1,7 +1,7 @@
 ; Inno Setup script for DriveLens. Built by build.ps1, which passes the three defines below.
 
 #ifndef AppVersion
-  #define AppVersion "1.0.0"
+  #define AppVersion "1.0.1"
 #endif
 #ifndef PublishDir
   #define PublishDir "..\artifacts\publish\DriveLens\release_win-x64"
